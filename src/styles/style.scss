@@ -54,6 +54,15 @@ h1 {
   font-size: 4rem;
 }
 
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 80%;
+}
+
 // ==========================
 // Header
 // ==========================
@@ -68,11 +77,16 @@ h1 {
   z-index: 100;
   border-radius: 2rem;
   background: rgba($graphite, 0.85);
-  box-shadow: 0 8px 32px 0 rgba(60, 200, 245, 0.10), 0 1.5px 8px 0 rgba(166, 110, 255, 0.10);
+  box-shadow:
+    0 8px 32px 0 rgba(60, 200, 245, 0.1),
+    0 1.5px 8px 0 rgba(166, 110, 255, 0.1);
   backdrop-filter: blur(30px) brightness(1.5);
   -webkit-backdrop-filter: blur(25px) brightness(1.1);
   background-clip: padding-box;
-  transition: box-shadow 0.3s, border 0.3s, background 0.3s;
+  transition:
+    box-shadow 0.3s,
+    border 0.3s,
+    background 0.3s;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -106,9 +120,12 @@ h1 {
 }
 
 .header:hover {
-  box-shadow: 0 8px 40px 0 $neon-azure, 0 1.5px 16px 0 $electric-lilac;
+  box-shadow:
+    0 8px 40px 0 $neon-azure,
+    0 1.5px 16px 0 $electric-lilac;
   background: rgba($graphite, 0.95);
-  border-image: linear-gradient(90deg, $electric-lilac, $neon-azure, $silver-mist, $electric-lilac) 1;
+  border-image: linear-gradient(90deg, $electric-lilac, $neon-azure, $silver-mist, $electric-lilac)
+    1;
 }
 
 @keyframes headerFadeIn {
@@ -161,7 +178,9 @@ h1 {
     letter-spacing: 0.5px;
     padding: 0.3rem 0.8rem;
     border-radius: 8px;
-    transition: color 0.2s, background 0.2s;
+    transition:
+      color 0.2s,
+      background 0.2s;
     overflow: hidden;
   }
   &__link::after {
@@ -200,7 +219,7 @@ h1 {
 }
 
 // ==========================
-// Section and Container 
+// Section and Container
 // ==========================
 
 .section__title {
@@ -221,7 +240,6 @@ h1 {
 // ==========================
 // Boutons & CTA
 // ==========================
-
 
 .hero__cta {
   display: flex;
@@ -277,20 +295,34 @@ h1 {
   justify-content: center;
 }
 
+// pseudo-élément déplacé sur l'image pour garantir 50% de sa hauteur
+
 .about__image img {
   width: 300px;
   height: 400px;
   object-fit: cover;
+  position: relative;
   /* border-radius: 50%; */
   border-right: 4px solid $neon-azure;
+  //border-bottom: 2px solid $neon-azure;
   box-shadow: 0 4px 24px 0 rgba($neon-azure, 0.15);
   background: $graphite;
-  transition: transform 0.3s cubic-bezier(.4,2,.6,1);
+  transition: transform 0.3s cubic-bezier(0.4, 2, 0.6, 1);
+}
+
+.about__image img::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 25%;
+  height: 50%;
+  width: 1px;
+  background: $neon-azure;
 }
 
 .about__image img:hover {
   transform: scale(1.06) rotate(-2deg);
-  box-shadow: 0 8px 32px 0 rgba($neon-azure, 0.25);
+  //box-shadow: 0 8px 32px 0 rgba($neon-azure, 0.25);
 }
 
 .about__text {
@@ -302,10 +334,8 @@ h1 {
   background: rgba($graphite, 0.7);
   padding: 2rem 2.5rem 2rem 0;
   border-radius: 12px;
-  box-shadow: 0 2px 16px 0 rgba(0,0,0,0.08);
+  box-shadow: 0 2px 16px 0 rgba(0, 0, 0, 0.08);
 }
-
-
 
 // ==========================
 // Media queries
@@ -327,9 +357,6 @@ h1 {
   }
 }
 
-// ==========================
-// Media queries générales
-// ==========================
 @media (max-width: 1200px) {
   .about__content {
     gap: 2rem;

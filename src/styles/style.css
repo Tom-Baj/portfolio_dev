@@ -138,6 +138,15 @@ h1 {
   font-size: 4rem;
 }
 
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 80%;
+}
+
 .header {
   width: 80%;
   margin: 2rem auto 0 auto;
@@ -339,6 +348,7 @@ h1 {
   height: 400px;
   -o-object-fit: cover;
      object-fit: cover;
+  position: relative;
   /* border-radius: 50%; */
   border-right: 4px solid #3bc8f5;
   box-shadow: 0 4px 24px 0 rgba(59, 200, 245, 0.15);
@@ -346,9 +356,18 @@ h1 {
   transition: transform 0.3s cubic-bezier(0.4, 2, 0.6, 1);
 }
 
+.about__image img::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 25%;
+  height: 50%;
+  width: 1px;
+  background: #3bc8f5;
+}
+
 .about__image img:hover {
   transform: scale(1.06) rotate(-2deg);
-  box-shadow: 0 8px 32px 0 rgba(59, 200, 245, 0.25);
 }
 
 .about__text {

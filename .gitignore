@@ -33,3 +33,5 @@ vite.config.js
 .eslintrc.js
 
 style.css.map
+
+.notes.txt
